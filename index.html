@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обычные кнопочки для запуска ядерной ракеты</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>МЕМОЗВУКИ — ТОЛЬКО МОИ ЯДЕРНЫЕ МЕМЫ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0f1e, #010101);
+            font-family: 'Segoe UI', 'Poppins', 'Inter', 'Montserrat', system-ui, -apple-system, 'Rubik', monospace;
+            min-height: 100vh;
+            padding: 2rem 1.8rem;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        /* РЕТРО-РАДАРНАЯ СЕТКА НА ФОНЕ */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(transparent 0px, transparent 39px, rgba(0, 255, 170, 0.02) 40px),
+                repeating-linear-gradient(90deg, transparent 0px, transparent 39px, rgba(255, 100, 0, 0.02) 40px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* главный контейнер — бункер с неоновой обводкой */
+        .memebunker {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(6, 12, 18, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            padding: 2rem 2rem 2rem 2rem;
+            box-shadow: 0 30px 55px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 200, 100, 0.2);
+            border: 1px solid rgba(255, 110, 40, 0.6);
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        /* шапка с угрожающе-мемным градиентом */
+        .warhead-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .warhead-header h1 {
+            font-size: 3.6rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD966, #FF884D, #FF3A2F, #FFB347);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -1.5px;
+            text-shadow: 0 0 12px rgba(255, 80, 20, 0.5);
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            filter: drop-shadow(0 4px 6px #00000066);
+        }
+
+        .sub {
+            font-size: 1.05rem;
+            background: #000000aa;
+            display: inline-block;
+            padding: 0.4rem 1.8rem;
+            border-radius: 60px;
+            color: #FFE3A4;
+            font-weight: 600;
+            backdrop-filter: blur(6px);
+            margin-top: 12px;
+            border-left: 2px solid #ffaa44;
+            border-right: 2px solid #ffaa44;
+            letter-spacing: 1px;
+            font-family: monospace;
+        }
+
+        /* ========= СЕТКА: СТРОГО СЛЕВА НАПРАВО ========= */
+        .meme-grid {
+            display: flex;
+            flex-flow: row wrap;
+            justify-content: flex-start;
+            align-items: stretch;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* НЕОНОВАЯ КАРТОЧКА — ЯДЕРНЫЙ ТЕРМИНАЛ */
+        .meme-card {
+            flex: 0 0 auto;
+            width: 300px;
+            background: linear-gradient(145deg, #181e2c, #0c0f18);
+            border-radius: 2rem;
+            padding: 1.3rem 1rem 1.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            text-align: center;
+            box-shadow: 0 20px 30px -12px black, inset 0 1px 0 rgba(255, 200, 100, 0.1);
+            border: 1px solid rgba(255, 100, 40, 0.5);
+            backdrop-filter: blur(4px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* АНИМАЦИЯ ТЛЕЮЩЕГО УГЛЯ */
+        .meme-card::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #ff5e00, #ffaa33, #ff5e00);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .meme-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .meme-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            background: linear-gradient(145deg, #252c3f, #121725);
+            box-shadow: 0 30px 40px -12px #000000dd;
+            border-color: #ffaa55;
+        }
+
+        .meme-card:active {
+            transform: scale(0.96);
+            transition: 0.04s linear;
+            filter: brightness(0.85);
+        }
+
+        /* КАРТИНКИ С ЭФФЕКТОМ */
+        .meme-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 1.3rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(255, 180, 30, 0.3);
+            margin-bottom: 1rem;
+            background: #000000;
+            transition: 0.2s;
+            border: 1px solid rgba(255, 140, 30, 0.7);
+            filter: contrast(1.05) brightness(1.02);
+        }
+
+        .meme-card:hover .meme-img {
+            filter: contrast(1.1) brightness(1.05);
+            box-shadow: 0 0 8px rgba(255, 100, 0, 0.5);
+        }
+
+        .meme-title {
+            font-weight: 800;
+            font-size: 1.45rem;
+            background: linear-gradient(135deg, #FFE2A4, #FFBC6E);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 1px 2px black;
+            letter-spacing: -0.3px;
+            margin: 0.5rem 0 0.2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* МЕМ-БЕЙДЖ */
+        .meme-badge-nuke {
+            background: linear-gradient(115deg, #ff5e2e, #b82e00);
+            padding: 0.25rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #FFF3CF;
+            display: inline-block;
+            margin: 8px 0 6px 0;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: inset 0 -1px 0 #762a00, 0 3px 8px black;
+            backdrop-filter: blur(2px);
+        }
+
+        /* ИНДИКАТОР СОСТОЯНИЯ */
+        .play-status {
+            margin-top: 12px;
+            font-size: 0.8rem;
+            background: rgba(0, 0, 0, 0.75);
+            border-radius: 40px;
+            padding: 6px 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(8px);
+            transition: all 0.1s;
+            color: #ffcf8a;
+            font-weight: 500;
+            border: 0.5px solid #ffa047;
+        }
+
+        .play-status.active {
+            background: #ff6a2e;
+            color: #1e1406;
+            font-weight: bold;
+            box-shadow: 0 0 14px #ff6622;
+            border-color: #ffcd94;
+            text-shadow: none;
+        }
+
+        /* КНОПКА СТОП */
+        .panic-button {
+            display: flex;
+            justify-content: center;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .nuke-stop {
+            background: radial-gradient(circle at 30% 20%, #d64531, #871e0c);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-family: 'Segoe UI', 'Montserrat', monospace;
+            font-weight: 800;
+            font-size: 1.35rem;
+            color: #FFF8E7;
+            border-radius: 80px;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 200, 100, 0.5);
+            letter-spacing: 1.5px;
+            backdrop-filter: blur(5px);
+            border: 1px solid #ffa75e;
+        }
+
+        .nuke-stop:hover {
+            background: radial-gradient(circle at 30% 20%, #f55a3f, #a52a14);
+            transform: scale(1.02);
+            box-shadow: 0 12px 28px black;
+            border-color: #ffbc7a;
+        }
+
+        .nuke-stop:active {
+            transform: scale(0.97);
+            filter: brightness(0.9);
+        }
+
+        /* КРАСНЫЙ БЛИК ПРИ ГЛОБАЛЬНОЙ ОСТАНОВКЕ */
+        .global-flash {
+            animation: flashRed 0.2s ease-out;
+        }
+
+        @keyframes flashRed {
+            0% { box-shadow: 0 0 0 0 rgba(255, 30, 0, 0); background: rgba(255, 60, 0, 0);}
+            50% { box-shadow: 0 0 0 8px rgba(255, 60, 0, 0.3); background: rgba(255, 50, 0, 0.15);}
+            100% { box-shadow: 0 0 0 0 rgba(255, 60, 0, 0);}
+        }
+
+        /* АДАПТИВ */
+        @media (max-width: 780px) {
+            body {
+                padding: 1rem;
+            }
+            .memebunker {
+                padding: 1.2rem;
+            }
+            .meme-grid {
+                gap: 1.3rem;
+                justify-content: center;
+            }
+            .meme-card {
+                width: 270px;
+            }
+            .meme-img {
+                height: 160px;
+            }
+            .warhead-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 580px) {
+            .meme-card {
+                width: 100%;
+                max-width: 300px;
+            }
+            .nuke-stop {
+                font-size: 1.1rem;
+                padding: 0.8rem 1.6rem;
+            }
+        }
+
+        /* ЭФФЕКТ РАДИАЦИИ */
+        @keyframes radFlash {
+            0% { text-shadow: 0 0 0 #ff8800; }
+            100% { text-shadow: 0 0 12px #ff5500, 0 0 18px #ff3300; }
+        }
+
+        .meme-card:active .meme-title {
+            animation: radFlash 0.12s ease-out;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #c0c4d4;
+            border-top: 1px dashed rgba(255, 110, 0, 0.5);
+            padding-top: 1.4rem;
+            font-family: monospace;
+            letter-spacing: 0.5px;
+        }
+
+        /* СКРОЛЛБАР */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f111c;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff6a34;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff8c48;
+        }
+    </style>
+</head>
+<body>
+
+<div class="memebunker">
+    <div class="warhead-header">
+        <h1>
+            <span>☢️</span> МОЙ ЯДЕРНЫЙ АРСЕНАЛ <span>💣</span>
+        </h1>
+        <div class="sub">⬅️ ТОЛЬКО МОИ МЕМЫ · ПОРЯДОК СЛЕВА НАПРАВО ➡️</div>
+    </div>
+
+    <!-- СЕТКА: только мои три звука -->
+    <div class="meme-grid" id="memeGrid"></div>
+
+    <div class="panic-button">
+        <button class="nuke-stop" id="globalStopBtn">⛔ СТОП · ГЛУШИТЬ ВСЁ ⛔</button>
+    </div>
+    <footer>
+        💥 ТОЛЬКО МОИ ЯДЕРНЫЕ МЕМЫ | 3 заряда | Клик — детонация, повторный клик — отбой
+    </footer>
+</div>
+
+<script>
+    // ============================================================
+    // ТОЛЬКО ТРИ ВАШИХ ЗВУКА — никаких дополнительных мемов!
+    // Порядок карточек: слева направо именно так, как вы задали.
+    // ============================================================
+    const myMemes = [
+        {
+            name: "ОМАГАД ПОКО",
+            subtitle: "поколение удивилось",
+            imgSrc: "images/Без названия (12).jfif",
+            audioSrc: "sounds/om.mp3",
+            emoji: "😱",
+            desc: "Классический мемный взрыв"
+        },
+        {
+            name: "Я СБРОШУ 250К ТОНН ТРОТИЛА",
+            subtitle: "ядерный тикток",
+            imgSrc: "images/seir.jfif",
+            audioSrc: "sounds/r.mp3",
+            emoji: "💣",
+            desc: "Мощь 250 килотонн"
+        },
+        {
+            name: "ДИМООООООООООН",
+            subtitle: "крик души",
+            imgSrc: "images/Без названия.jfif",
+            audioSrc: "sounds/y.mp3",
+            emoji: "📢",
+            desc: "Эпичное обращение"
+        }
+    ];
+
+    // Хранилище аудио объектов и индикаторов
+    let audioElementsMap = new Map(); // index -> { audio, indicatorSpan, cardElement }
+
+    // Функция остановки всех звуков с визуальным эффектом
+    function killAllSounds() {
+        let anyStopped = false;
+        for (let [idx, obj] of audioElementsMap.entries()) {
+            if (obj.audio && !obj.audio.paused) {
+                obj.audio.pause();
+                obj.audio.currentTime = 0;
+                anyStopped = true;
+            }
+            if (obj.indicatorSpan) {
+                if (obj.indicatorSpan.classList.contains('active')) {
+                    obj.indicatorSpan.classList.remove('active');
+                }
+                obj.indicatorSpan.innerHTML = '🔇 глушено';
+                setTimeout(() => {
+                    if (obj.indicatorSpan && !obj.indicatorSpan.classList.contains('active')) {
+                        if (obj.indicatorSpan.innerHTML === '🔇 глушено') {
+                            obj.indicatorSpan.innerHTML = '🔘 готов к удару';
+                        }
+                    }
+                }, 800);
+            }
+        }
+        // Эффект на кнопке стоп
+        const stopBtn = document.getElementById('globalStopBtn');
+        if (stopBtn) {
+            stopBtn.classList.add('global-flash');
+            setTimeout(() => stopBtn.classList.remove('global-flash'), 300);
+        }
+        if (anyStopped) {
+            const bunker = document.querySelector('.memebunker');
+            if (bunker) {
+                bunker.style.transform = 'scale(0.99)';
+                setTimeout(() => { if(bunker) bunker.style.transform = ''; }, 80);
+            }
+        }
+    }
+
+    // Остановка одного конкретного звука
+    function stopSingleAudio(audioObj, indicatorElem) {
+        if (audioObj && !audioObj.paused) {
+            audioObj.pause();
+            audioObj.currentTime = 0;
+        }
+        if (indicatorElem) {
+            indicatorElem.classList.remove('active');
+            indicatorElem.innerHTML = '🔘 готов';
+        }
+    }
+
+    // Построение сетки ТОЛЬКО с моими звуками — строго слева направо
+    function buildMyMemeGrid() {
+        const gridContainer = document.getElementById('memeGrid');
+        if (!gridContainer) return;
+        gridContainer.innerHTML = '';
+        audioElementsMap.clear();
+
+        myMemes.forEach((meme, idx) => {
+            // Создаём карточку
+            const card = document.createElement('div');
+            card.className = 'meme-card';
+            card.setAttribute('data-idx', idx);
+            
+            // Изображение с fallback на крутую заглушку, если локальная картинка не найдена
+            const img = document.createElement('img');
+            img.className = 'meme-img';
+            img.onerror = () => {
+                // Резервное изображение — атомный гриб, но без лишних мемов
+                img.src = "https://media.tenor.com/djXkWq1YShQAAAAi/explosion-nuclear.gif";
+                img.alt = "ядерный мем";
+            };
+            img.src = meme.imgSrc;
+            img.alt = meme.name;
+            
+            // Заголовок
+            const titleDiv = document.createElement('div');
+            titleDiv.className = 'meme-title';
+            titleDiv.innerHTML = `${meme.emoji || '🔊'} ${meme.name}`;
+            
+            // Подзаголовок (субтитр)
+            const subSpan = document.createElement('div');
+            subSpan.style.fontSize = "0.75rem";
+            subSpan.style.color = "#e6c894";
+            subSpan.style.margin = "5px 0 0px";
+            subSpan.style.fontWeight = "500";
+            subSpan.innerText = meme.subtitle;
+            
+            // Бейдж "МЕМ-ЗАРЯД"
+            const badge = document.createElement('div');
+            badge.className = 'meme-badge-nuke';
+            badge.innerText = '☢️ МОЙ ЗАРЯД ☢️';
+            
+            // Индикатор воспроизведения
+            const indicator = document.createElement('div');
+            indicator.className = 'play-status';
+            indicator.innerHTML = '🔘 готов к удару';
+            
+            // Собираем карточку
+            card.appendChild(img);
+            card.appendChild(titleDiv);
+            card.appendChild(subSpan);
+            card.appendChild(badge);
+            card.appendChild(indicator);
+            
+            // Создаём аудио объект
+            const audio = new Audio();
+            audio.preload = "auto";
+            audio.src = meme.audioSrc;
+            
+            // Обработчики аудио для красивого индикатора
+            audio.addEventListener('play', () => {
+                indicator.innerHTML = '💥 ДЕТОНАЦИЯ 💥';
+                indicator.classList.add('active');
+            });
+            
+            audio.addEventListener('pause', () => {
+                if (audio.currentTime === 0 || audio.ended) {
+                    indicator.innerHTML = '✅ отбой';
+                } else {
+                    indicator.innerHTML = '⏸️ пауза';
+                }
+                indicator.classList.remove('active');
+            });
+            
+            audio.addEventListener('ended', () => {
+                indicator.innerHTML = '✅ заряд израсходован';
+                indicator.classList.remove('active');
+                audio.currentTime = 0;
+                setTimeout(() => {
+                    if (indicator && !indicator.classList.contains('active') && indicator.innerHTML === '✅ заряд израсходован') {
+                        indicator.innerHTML = '🔘 готов к удару';
+                    }
+                }, 1000);
+            });
+            
+            audio.addEventListener('error', (err) => {
+                console.warn(`⚠️ Звук "${meme.name}" не загрузился. Проверь путь sounds/${meme.audioSrc.split('/').pop()}`, err);
+                indicator.innerHTML = '⚠️ звук не найден';
+                indicator.style.background = "#8b2c1a";
+                indicator.style.color = "#ffcfb0";
+                // Добавляем возможность повторной попытки по клику, но звук отсутствует - дадим знать
+                card.style.opacity = "0.8";
+            });
+            
+            // Сохраняем в Map для дальнейшего управления
+            audioElementsMap.set(idx, {
+                audio: audio,
+                indicatorSpan: indicator,
+                card: card,
+                name: meme.name
+            });
+            
+            // КЛИК ПО КАРТОЧКЕ: логика "если играет — остановить, иначе запустить после глобального глушения"
+            card.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const targetObj = audioElementsMap.get(idx);
+                if (!targetObj) return;
+                const { audio: targetAudio, indicatorSpan: targetIndicator } = targetObj;
+                
+                // Если этот же звук сейчас играет — останавливаем (ручное отключение)
+                if (!targetAudio.paused) {
+                    stopSingleAudio(targetAudio, targetIndicator);
+                } else {
+                    // Полностью останавливаем все остальные звуки (чтобы не было наложения)
+                    killAllSounds();
+                    // Пытаемся запустить выбранный звук
+                    targetAudio.play().catch(err => {
+                        console.warn("Автовоспроизведение заблокировано, но клик должен разрешать", err);
+                        if (targetIndicator) {
+                            targetIndicator.innerHTML = '🔇 разреши звук в браузере';
+                            targetIndicator.classList.remove('active');
+                            setTimeout(() => {
+                                if (targetIndicator && targetAudio.paused) {
+                                    targetIndicator.innerHTML = '🔘 готов к удару';
+                                }
+                            }, 1500);
+                        }
+                    });
+                }
+            });
+            
+            gridContainer.appendChild(card);
+        });
+        
+        // Финальная синхронизация индикаторов
+        for (let [idx, obj] of audioElementsMap.entries()) {
+            if (obj.indicatorSpan && obj.audio.paused && obj.audio.currentTime === 0) {
+                obj.indicatorSpan.innerHTML = '🔘 готов к удару';
+            }
+        }
+    }
+    
+    // Инициализация панической кнопки (глушилка)
+    function initPanicButton() {
+        const stopBtn = document.getElementById('globalStopBtn');
+        if (stopBtn) {
+            stopBtn.addEventListener('click', () => {
+                killAllSounds();
+                // Дополнительный визуальный эффект на заголовке
+                const header = document.querySelector('.warhead-header h1');
+                if (header) {
+                    header.style.animation = 'none';
+                    header.offsetHeight;
+                    header.style.animation = 'radFlash 0.2s ease';
+                    setTimeout(() => { header.style.animation = ''; }, 200);
+                }
+                // Короткая вибрация для кнопки (имитация тревоги)
+                stopBtn.style.transform = 'scale(0.96)';
+                setTimeout(() => { if(stopBtn) stopBtn.style.transform = ''; }, 120);
+            });
+        }
+    }
+    
+    // Запуск при полной загрузке DOM
+    window.addEventListener('DOMContentLoaded', () => {
+        buildMyMemeGrid();
+        initPanicButton();
+        console.log("☢️ ЯДЕРНЫЙ ПУЛЬТ ГОТОВ — только ваши звуки! Карточки слева направо: Омагад Поко → 250к тонн → Димооооон");
+        
+        // Дополнительная проверка: если какие-то изображения не загрузились с локальных путей,
+        // у них уже есть fallback на гифку с ядерным взрывом — всё стильно.
+        
+        // Добавляем небольшую подсказку для мобильных: долгий клик не влияет
+        const allCards = document.querySelectorAll('.meme-card');
+        // Просто чтобы консоль была чистой, но всё красиво.
+    });
+    
+    // При уходе со страницы останавливаем всю акустическую угрозу
+    window.addEventListener('beforeunload', () => {
+        for (let [idx, obj] of audioElementsMap.entries()) {
+            if (obj.audio) {
+                obj.audio.pause();
+                obj.audio.currentTime = 0;
+            }
+        }
+    });
+</script>
+</body>
+</html>
+</body>
+</html>
